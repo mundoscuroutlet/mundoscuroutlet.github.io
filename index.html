@@ -14,34 +14,35 @@ html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;color:var(--text);font-family:var(--sans);line-height:1.5;background:radial-gradient(ellipse 80% 50% at 15% 0,#2e0c10 0,transparent 60%),radial-gradient(ellipse 70% 40% at 90% 30%,#1c1c1f 0,transparent 60%),var(--bg);background-attachment:fixed;overflow-x:hidden}
 .hide{display:none!important}
 #app{position:relative;z-index:1}
-.mask{position:fixed;z-index:0;pointer-events:none;width:min(30vw,250px);will-change:transform,opacity;mix-blend-mode:screen}
-#mL{left:-34px;top:20vh}#mR{right:-34px;top:42vh}
+.mask{position:fixed;z-index:0;pointer-events:none;width:min(36vw,300px);will-change:transform,opacity;mix-blend-mode:screen}
+#mL{left:-30px;top:10vh}#mR{right:-30px;top:30vh}
+#mR img{filter:brightness(1.8) contrast(1.1)}
 .mask svg{width:100%;height:auto;display:block}
 .hero{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 22px}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,10vw,5.6rem);line-height:1.02;margin:0;max-width:900px}
 .hero h1 em{color:var(--gold);font-style:italic}
-.hero p{color:var(--muted);max-width:460px;margin:20px 0 26px;font-size:1.05rem}
+.hero p{color:#e3d9cc;text-shadow:0 1px 10px #000,0 0 3px #000;max-width:460px;margin:20px 0 26px;font-size:1.05rem}
 .gen{display:flex;border:1px solid var(--gold);border-radius:999px;overflow:hidden;margin-bottom:22px;background:rgba(10,7,9,.6)}
 .gen a{padding:14px 40px;color:var(--gold);text-decoration:none;font:italic 700 1.5rem var(--it);transition:.25s}
 .gen a+a{border-left:1px solid var(--gold)}
 .gen a:hover{background:var(--gold);color:#1a1108}
 .cta{display:inline-block;text-decoration:none;color:var(--muted);padding:8px 18px;font:italic 700 1.15rem var(--it)}
 main{max-width:1050px;margin:0 auto;padding:40px 16px 120px}
-h2.t{font-family:var(--serif);font-weight:500;font-size:2rem;text-align:center;margin:0 0 6px}
-.sub{text-align:center;color:var(--muted);margin:0 0 32px}
+h2.t{font-family:var(--serif);font-weight:500;font-size:2rem;text-align:center;margin:0 0 6px;text-shadow:0 2px 14px #000,0 0 3px #000}
+.sub{text-align:center;color:#e3d9cc;margin:0 0 32px;font:700 .8rem var(--sans);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 10px #000,0 0 3px #000}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-4px);border-color:var(--gold)}
 .img{aspect-ratio:1/1;background-size:cover;background-position:center}
 .body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .body h3{font-family:var(--serif);font-weight:500;margin:0;font-size:1.15rem}
-.meta{color:var(--muted);font-size:.85rem}
+.meta{color:#cbbfb2;font-size:.85rem}
 .price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:6px}
 .old{color:var(--muted);text-decoration:line-through;font-size:.9rem}
 .new{color:#d2343d;font-weight:700;font-size:1.35rem}
 .off{background:#6a141b;color:#ffd9d9;border-radius:6px;padding:1px 7px;font-size:.78rem;font-weight:700}
-.stock{font-size:.78rem;color:#e58a8a}
-.ver{margin-top:10px;text-align:center;border:1px solid var(--gold);color:var(--gold);padding:9px;border-radius:12px;font:700 .8rem var(--btn);letter-spacing:.06em}
+.stock{font-size:.78rem;color:#e58a8a;margin-bottom:10px}
+.ver{margin-top:auto;text-align:center;border:1px solid var(--gold);color:var(--gold);padding:9px;border-radius:12px;font:700 .8rem var(--btn);letter-spacing:.06em}
 .lay{display:grid;grid-template-columns:170px 1fr;gap:26px;align-items:start}
 .side{position:sticky;top:16px;border-right:1px solid var(--line);padding-right:12px}
 .side a{display:block;padding:11px 10px;margin-bottom:4px;color:var(--muted);text-decoration:none;font:600 .95rem var(--sans);border-radius:8px}
@@ -149,6 +150,29 @@ body.lbo .lb{display:flex}
 .eye.on .mk{transform:translate(12px,-15px) rotate(28deg);opacity:0}
 .eye .hp{opacity:0;transition:opacity .3s .1s}
 .eye.on .hp{opacity:1}
+
+.cols{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:start}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.ct{font:700 .85rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;text-shadow:0 1px 8px #000}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;color:#d6cdc1;margin:6px 0}
+.chk a{color:var(--gold)}
+.chk input[type=checkbox]{width:18px;height:18px;padding:0;margin:2px 0 0;flex:none}
+.hint{color:#cbbfb2;font-size:.8rem}
+select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:.9rem var(--sans);margin-top:6px}
+.form select{padding:13px;margin:0}
+.acts{display:flex;gap:14px;margin-top:4px}
+.cont{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.cont a{border:1px solid var(--gold);border-radius:999px;padding:9px 20px;text-decoration:none;font-weight:700}
+.legal{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.legal a{color:#d6cdc1}
+.wafab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:54px;height:54px;border-radius:50%;background:#25a244;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.wafab svg{width:30px;height:30px}
+.info h3{font-family:var(--serif);font-weight:500;color:var(--text);margin:18px 0 6px;font-size:1.2rem}
+.info h3:first-child{margin-top:0}
+.info p{margin:0 0 10px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--text)}
+details p{color:var(--muted);margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -171,9 +195,10 @@ body.lbo .lb{display:flex}
 <main id="lista" class="hide"></main>
 <main id="pagina" class="hide"></main>
 <main id="detail" class="hide"></main>
-<footer>Síguenos en <a id="footIg" target="_blank" rel="noopener" href="#">@mundoscuro.outlet</a></footer>
+<footer><h3 class="ct" style="text-align:center">Contáctanos</h3><div class="cont"><a id="fw" target="_blank" rel="noopener" href="#">WhatsApp</a><a id="fi" target="_blank" rel="noopener" href="#">Instagram</a></div><div class="legal"><a href="#preguntas">Preguntas frecuentes</a><a href="#terminos">Términos y condiciones</a><a href="#privacidad">Política de privacidad</a></div><p>© Mundo Oscuro · Solo originales</p></footer>
 </div>
 
+<a class="wafab" id="wafab" target="_blank" rel="noopener" href="#" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.4-1.3-3.3-2.8-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.6-.9 2.6.2 1.2 1 2.4 2.1 3.5 1.3 1.3 2.7 2.2 4.4 2.7.5.2 1 .2 1.5.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"/></svg></a>
 <button class="fab" id="fab">Carrito<span id="count">0</span></button>
 <div class="shade" id="shade"></div>
 <aside class="drawer">
@@ -181,13 +206,14 @@ body.lbo .lb{display:flex}
   <div class="items" id="items"></div>
   <input id="dir" placeholder="Dirección de envío (distrito y calle)" autocomplete="street-address">
   <textarea id="nota" rows="2" placeholder="Notas: color, distrito de envío…"></textarea>
+  <label class="chk"><input type="checkbox" id="acepto"> Acepto los <a href="#terminos">términos y condiciones</a></label>
   <div class="total"><span>Total</span><b id="total">S/ 0</b></div>
   <button class="send sw" id="sendWa">Enviar pedido por WhatsApp</button>
   <button class="send si" id="sendIg">Enviar pedido por Instagram</button>
 </aside>
 <div class="modal" id="modal"></div>
 <div class="toast" id="toast"></div>
-<aside class="menu" id="menu"><button class="x" id="mx">×</button><a href="#cuenta">Mi cuenta</a><a href="#damas">Damas</a><a href="#caballeros">Caballeros</a><a href="#accesorios">Accesorios</a><a href="#vende">Vende en Mundo Oscuro</a><a href="#" id="mout" class="hide">Cerrar sesión</a></aside>
+<aside class="menu" id="menu"><button class="x" id="mx">×</button><a href="#cuenta">Mi cuenta</a><a href="#damas">Damas</a><a href="#caballeros">Caballeros</a><a href="#accesorios">Accesorios</a><a href="#vende">Vende en Mundo Oscuro</a><a href="#admin" id="madm" class="hide">Panel de productos</a><a href="#" id="mout" class="hide">Cerrar sesión</a></aside>
 <div class="lb" id="lb"><button class="lbx">×</button><button class="lbp" data-d="-1">‹</button><img id="lbi" alt=""><button class="lbq" data-d="1">›</button></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -197,6 +223,7 @@ body.lbo .lb{display:flex}
 // ====== EDITA AQUÍ ======
 var WHATSAPP = "51999999999"; // tu número con 51 delante, sin + ni espacios
 var INSTAGRAM = "mundoscuro.outlet";
+var ADMIN_UIDS = []; // UID del administrador (Firebase → Authentication → Usuarios)
 var FIREBASE_CONFIG = {apiKey:"AIzaSyC9__xQH7b2Py6LDjpsIlpdM6aag-SLTeI",authDomain:"mundoscuro.firebaseapp.com",projectId:"mundoscuro",storageBucket:"mundoscuro.firebasestorage.app",messagingSenderId:"705506721810",appId:"1:705506721810:web:1c04d6b12386b61bcbd8cb"};
 // mk(id, género, categoría, nombre, marca, precio normal, precio outlet (si no tiene oferta, pon el mismo precio en ambos), stock, ícono, [tallas agotadas])
 // género: "caballeros" o "damas". categoría: polos, casacas, pantalones, zapatos, accesorios
@@ -217,6 +244,7 @@ var PRODUCTOS=[
   mk(9,"damas","zapatos","Botines","Marca",259,259,"Quedan pocas unidades","👢"),
   mk(10,"damas","accesorios","Cartera","Marca",149,69,"Quedan 2 unidades","👜")
 ];
+var EJEMPLOS=PRODUCTOS.slice();
 var CATS=[["todo","Todo"],["polos","Polos"],["casacas","Casacas"],["pantalones","Pantalones"],["zapatos","Zapatos"],["accesorios","Accesorios"]];
 var TABLAS={
  ropa:{t:"Ropa (polos y casacas)",m:"Pecho",n:"Mide el contorno del pecho a la altura de las axilas.",f:[["S","88–94","34.6–37.0"],["M","94–102","37.0–40.2"],["L","102–110","40.2–43.3"],["XL","110–118","43.3–46.5"]]},
@@ -229,10 +257,11 @@ var cart={},sel=null,VOLVER="ofertas";
 var $=function(i){return document.getElementById(i)};
 function find(id){return PRODUCTOS.filter(function(p){return p.id==id})[0]}
 function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2200)}
+function hnum(id){var h=0;String(id).split("").forEach(function(c){h+=c.charCodeAt(0)});return h}
 var PAL=[["3a0f22","0e0a10"],["1f1030","0e0a10"],["2a1a10","0e0a10"],["102a2a","0e0a10"]];
 function foto(p,n){
-  if(p.imagenes[n])return p.imagenes[n];
-  var c=PAL[(p.id+n)%4];
+  if(p.imagenes[n])return p.imagenes[n];if(p.mini&&n===0)return p.mini;
+  var c=PAL[(hnum(p.id)+n)%4];
   var s='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#'+c[0]+'"/><stop offset="1" stop-color="#'+c[1]+'"/></linearGradient></defs><rect width="900" height="900" fill="url(#g)"/><text x="450" y="540" font-size="300" text-anchor="middle">'+p.icono+'</text><text x="450" y="840" font-size="34" fill="#a8979a" text-anchor="middle" font-family="sans-serif">Foto '+(n+1)+' (ejemplo)</text></svg>';
   return "data:image/svg+xml;utf8,"+encodeURIComponent(s);
 }
@@ -240,7 +269,7 @@ function css(u){return 'url("'+u+'")'}
 function enOferta(p){return p.outlet<p.normal}
 function pct(p){return Math.round((1-p.outlet/p.normal)*100)}
 function precioHtml(p){return enOferta(p)?'<div class="price"><span class="old">S/ '+p.normal+'</span><span class="new">S/ '+p.outlet+'</span><span class="off">-'+pct(p)+'%</span></div>':'<div class="price"><span class="new">S/ '+p.outlet+'</span></div>'}
-function nFotos(p){return Math.max(p.imagenes.length,3)}
+function nFotos(p){return p.db?Math.max(p.imagenes.length,p.nf||1):Math.max(p.imagenes.length,3)}
 function card(p){
   return '<div class="card" data-id="'+p.id+'"><div class="img" style=\'background-image:'+css(foto(p,0))+'\'></div><div class="body"><h3>'+p.nombre+'</h3><div class="meta">'+p.detalle+'</div>'+precioHtml(p)+'<div class="stock">'+p.stock+'</div><div class="ver">VER PRODUCTO</div></div></div>';
 }
@@ -254,8 +283,8 @@ function mover(){
   var y=window.scrollY||0,s=Math.sin(y/320);
   $("mL").style.transform="translateY("+(Math.sin(y/420)*70)+"px) rotate("+(-12+s*16)+"deg)";
   $("mR").style.transform="translateY("+(Math.cos(y/420)*70)+"px) rotate("+(12-s*16)+"deg)";
-  $("mL").style.opacity=.3+.4*(.5+.5*s);
-  $("mR").style.opacity=.3+.4*(.5-.5*s);
+  $("mL").style.opacity=.55+.25*(.5+.5*s);
+  $("mR").style.opacity=.55+.25*(.5-.5*s);
   ticking=false;
 }
 window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(mover)}},{passive:true});
@@ -308,9 +337,9 @@ function abrirLB(){$("lbi").src=foto(curP,fotoIdx);document.body.classList.add("
 function ruta(){
   var h=location.hash.slice(1),m,p;
   ["home","lista","detail","pagina"].forEach(function(i){$(i).classList.add("hide")});
-  if((m=/^producto-(\d+)$/.exec(h))&&(p=find(m[1]))){$("detail").classList.remove("hide");detalle(p);window.scrollTo(0,0)}
+  if((m=/^producto-([a-z0-9]+)$/.exec(h))&&(p=find(m[1]))){$("detail").classList.remove("hide");detalle(p);cargarFotos(p);window.scrollTo(0,0)}
   else if(h==="accesorios"){VOLVER=h;$("lista").classList.remove("hide");lista(null,"accesorios");window.scrollTo(0,0)}
-  else if(h==="cuenta"||h==="vende"){VOLVER="ofertas";$("pagina").classList.remove("hide");pagina(h);window.scrollTo(0,0)}
+  else if(["cuenta","vende","preguntas","terminos","privacidad","admin"].indexOf(h)>-1){VOLVER="ofertas";$("pagina").classList.remove("hide");pagina(h);window.scrollTo(0,0)}
   else if((m=/^(caballeros|damas)(?:-(polos|casacas|pantalones|zapatos|accesorios))?$/.exec(h))){VOLVER=h;$("lista").classList.remove("hide");lista(m[1],m[2]);window.scrollTo(0,0)}
   else{VOLVER="ofertas";$("home").classList.remove("hide");if(h==="ofertas")$("ofertas").scrollIntoView();else window.scrollTo(0,0)}
   mover();
@@ -327,8 +356,8 @@ function render(){
   $("items").innerHTML=h||'<div class="empty">Tu carrito está vacío</div>';
   $("count").textContent=n;$("total").textContent="S/ "+tot;
 }
-function pedido(){
-  var l="Hola, quiero hacer este pedido:\n",tot=0;
+function pedido(cod){
+  var l=(cod?"Pedido "+cod+"\n":"")+"Hola, quiero hacer este pedido:\n",tot=0;
   Object.keys(cart).forEach(function(k){var a=k.split("|"),p=find(a[0]),q=cart[k];tot+=q*p.outlet;l+="• "+q+" x "+p.nombre+" ("+p.detalle+(a[1]!=="Única"?", talla "+a[1]:"")+") - S/ "+(q*p.outlet)+"\n"});
   l+="Total: S/ "+tot;if(CUENTA.n)l+="\nNombre: "+CUENTA.n;if(CUENTA.t)l+="\nTeléfono: "+CUENTA.t;if(CUENTA.e)l+="\nCorreo: "+CUENTA.e;if(CUENTA.i)l+="\nInstagram: "+CUENTA.i;l+="\nEnvío a: "+$("dir").value.trim();
   var nota=$("nota").value.trim();if(nota)l+="\nNotas: "+nota;
@@ -342,18 +371,29 @@ document.addEventListener("click",function(e){
 });
 $("fab").onclick=function(){document.body.classList.add("open")};
 $("close").onclick=$("shade").onclick=cerrar;
-$("sendWa").onclick=function(){
-  if(!Object.keys(cart).length){toast("Agrega un producto primero");return}if(!$("dir").value.trim()){toast("Escribe tu dirección de envío");$("dir").focus();return}
-  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(pedido()),"_blank")};
-$("sendIg").onclick=function(){
-  if(!Object.keys(cart).length){toast("Agrega un producto primero");return}if(!$("dir").value.trim()){toast("Escribe tu dirección de envío");$("dir").focus();return}
-  try{navigator.clipboard.writeText(pedido());toast("Pedido copiado: pégalo en el chat")}catch(err){toast("Escríbenos tu pedido en el chat")}
-  setTimeout(function(){window.open("https://www.instagram.com/"+INSTAGRAM+"/","_blank")},900)};
-$("footIg").href="https://www.instagram.com/"+INSTAGRAM+"/";
+function validar(){
+  if(!Object.keys(cart).length){toast("Agrega un producto primero");return false}
+  if(!$("dir").value.trim()){toast("Escribe tu dirección de envío");$("dir").focus();return false}
+  if(!$("acepto").checked){toast("Acepta los términos y condiciones");return false}
+  return true}
+function nuevoCodigo(){return USER?"MO-"+Date.now().toString(36).slice(-5).toUpperCase():""}
+function guardarPedido(cod,canal){
+  if(!FB||!USER||!cod)return;
+  var items=[],tot=0;
+  Object.keys(cart).forEach(function(k){var a=k.split("|"),p=find(a[0]),q=cart[k];if(!p)return;tot+=q*p.outlet;items.push({id:String(a[0]),nombre:p.nombre,talla:a[1],q:q,precio:p.outlet})});
+  FB.db.collection("pedidos").add({uid:USER.uid,codigo:cod,items:items,total:tot,dir:$("dir").value.trim(),nota:$("nota").value.trim(),canal:canal,estado:"Enviado",fecha:Date.now(),cliente:{n:PERFIL.n||"",t:PERFIL.t||"",e:USER.email||"",i:PERFIL.i||""}}).catch(function(){});
+}
+$("sendWa").onclick=function(){if(!validar())return;var c=nuevoCodigo();window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(pedido(c)),"_blank");guardarPedido(c,"WhatsApp")};
+$("sendIg").onclick=function(){if(!validar())return;var c=nuevoCodigo();try{navigator.clipboard.writeText(pedido(c));toast("Pedido copiado: pégalo en el chat")}catch(err){toast("Escríbenos tu pedido en el chat")}guardarPedido(c,"Instagram");setTimeout(function(){window.open("https://www.instagram.com/"+INSTAGRAM+"/","_blank")},900)};
+$("fi").href="https://www.instagram.com/"+INSTAGRAM+"/";
+var MSG_HOLA=encodeURIComponent("Hola! tengo una consulta sobre Mundo Oscuro");
+$("fw").href=$("wafab").href="https://wa.me/"+WHATSAPP+"?text="+MSG_HOLA;
 
 var CUENTA={};try{CUENTA=JSON.parse(localStorage.getItem("mo_cuenta")||"{}")}catch(e){CUENTA={}}
 var MSG_VENDER="Hola! estoy interesad@ en vender productos a Mundo Oscuro";
 function pagina(h){
+  if(INFO[h]){info(h);return}
+  if(h==="admin"){admin();return}
   if(h==="cuenta"){cuenta()}else{
     $("pagina").innerHTML='<button class="back" id="pb">← Inicio</button><h2 class="t" style="text-align:left">Vende en Mundo Oscuro</h2><p class="sub" style="text-align:left">¿Tienes productos nuevos? Podemos comprarlos para revenderlos en nuestra página.</p><div class="terms"><h3>Términos</h3><ol><li>Solo aceptamos productos <b>nuevos y originales</b>, con etiquetas o empaque.</li><li>No aceptamos réplicas, imitaciones ni productos usados.</li><li>Envíanos fotos claras, la marca, la talla y el precio al que quieres vender.</li><li>Revisamos tu propuesta y te respondemos con una oferta.</li><li>Si aceptas la oferta, coordinamos la entrega y el pago.</li><li>Mundo Oscuro define el precio de reventa y publica el producto en la página.</li></ol></div><h3 class="vt">¿Listo para vender?</h3><button class="send sw" id="vw">Escribir por WhatsApp</button><button class="send si" id="vi">Escribir por Instagram</button>';
     $("vw").onclick=function(){window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(MSG_VENDER),"_blank")};
@@ -362,7 +402,7 @@ function pagina(h){
   $("pb").onclick=function(){location.hash="inicio"};
 }
 // cuentas con Firebase (registro, inicio de sesión y datos guardados)
-var FB=null,USER=null,PERFIL={},AM="login",JUSTAUTH="";
+var FB=null,USER=null,PERFIL={},AM="login",JUSTAUTH="",AUTHOK=false;
 try{if(window.firebase){firebase.initializeApp(FIREBASE_CONFIG);FB={auth:firebase.auth(),db:firebase.firestore()}}}catch(e){FB=null}
 var ERR={"auth/email-already-in-use":"Ese correo ya tiene una cuenta. Inicia sesión.","auth/invalid-email":"El correo no es válido.","auth/missing-password":"Escribe tu contraseña.","auth/weak-password":"La contraseña debe tener al menos 6 caracteres.","auth/invalid-credential":"Correo o contraseña incorrectos.","auth/wrong-password":"Correo o contraseña incorrectos.","auth/user-not-found":"Correo o contraseña incorrectos.","auth/too-many-requests":"Demasiados intentos. Espera un momento e inténtalo de nuevo.","auth/network-request-failed":"Sin conexión. Revisa tu internet.","auth/operation-not-allowed":"El registro con correo aún no está activado en Firebase.","auth/unauthorized-domain":"Esta dirección aún no está autorizada en Firebase.","permission-denied":"No se pudieron guardar tus datos. Revisa las reglas de Firestore."};
 function fallo(e){var m=ERR[e&&e.code]||"Ocurrió un error. Inténtalo de nuevo.";if($("amsg"))$("amsg").textContent=m;else toast(m)}
@@ -370,26 +410,31 @@ var EYE_SVG='<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
 function pwWrap(id,ph,ac){return '<div class="pw"><input id="'+id+'" type="password" placeholder="'+ph+'" autocomplete="'+ac+'"><button type="button" class="eye" data-for="'+id+'" aria-label="Mostrar contraseña">'+EYE_SVG+'</button></div>'}
 document.addEventListener("mousedown",function(e){if(e.target.closest&&e.target.closest(".eye"))e.preventDefault()});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".eye");if(!b)return;var i=$(b.getAttribute("data-for")),on=i.type==="password";i.type=on?"text":"password";b.classList.toggle("on",on);b.setAttribute("aria-label",on?"Ocultar contraseña":"Mostrar contraseña")});
-function saludo(){var h=$("hi"),o=$("mout");if(FB&&USER){var n=(PERFIL.n||"").trim().split(" ")[0];h.textContent=n?"Hola, "+n:"Hola";h.classList.remove("hide");o.classList.remove("hide")}else{h.classList.add("hide");o.classList.add("hide")}}
+function saludo(){var h=$("hi"),o=$("mout");if(FB&&USER){var n=(PERFIL.n||"").trim().split(" ")[0];h.textContent=n?"Hola, "+n:"Hola";h.classList.remove("hide");o.classList.remove("hide");$("madm").classList.toggle("hide",!isAdmin())}else{h.classList.add("hide");o.classList.add("hide");$("madm").classList.add("hide")}}
 if(FB)FB.auth.onAuthStateChanged(function(u){
-  USER=u;
-  if(!u){PERFIL={};CUENTA={};saludo();if(location.hash==="#cuenta")cuenta();return}
+  USER=u;AUTHOK=true;
+  if(!u){PERFIL={};CUENTA={};saludo();if(location.hash==="#cuenta")cuenta();if(location.hash==="#admin")ruta();return}
   if(JUSTAUTH==="reg"){saludo();return}
-  FB.db.collection("usuarios").doc(u.uid).get().then(function(d){PERFIL=d.exists?d.data():{};CUENTA=PERFIL}).catch(function(){PERFIL={};CUENTA={}}).then(function(){saludo();if(JUSTAUTH==="login"){JUSTAUTH="";toast("Sesión iniciada");location.hash="inicio"}else if(location.hash==="#cuenta")cuenta()});
+  FB.db.collection("usuarios").doc(u.uid).get().then(function(d){PERFIL=d.exists?d.data():{};CUENTA=PERFIL}).catch(function(){PERFIL={};CUENTA={}}).then(function(){saludo();if(JUSTAUTH==="login"){JUSTAUTH="";toast("Sesión iniciada");location.hash="inicio"}else if(location.hash==="#cuenta")cuenta();else if(location.hash==="#admin")ruta()});
 });
 function cuenta(){
   var P=$("pagina"),h='<button class="back" id="pb">← Inicio</button><h2 class="t" style="text-align:left">Mi cuenta</h2>';
   if(!FB){
-    P.innerHTML=h+'<p class="sub" style="text-align:left">Guarda tus datos en este dispositivo para pedir más rápido.</p><div class="form"><input id="cn" placeholder="Nombres y apellidos"><input id="ct" placeholder="Teléfono / WhatsApp"><input id="ce" type="email" placeholder="Correo electrónico"><input id="ci" placeholder="Instagram (@usuario)"><button class="addp" id="cg">Guardar mis datos</button></div>';
+    P.innerHTML=h+'<p class="sub" style="text-align:left">Guarda tus datos en este dispositivo para pedir más rápido.</p><div class="form"><input id="cn" placeholder="Nombres y apellidos"><input id="ct" inputmode="numeric" maxlength="15" data-num="1" placeholder="Teléfono / WhatsApp (solo números)"><input id="ce" type="email" placeholder="Correo electrónico"><input id="ci" placeholder="Instagram (@usuario)"><button class="addp" id="cg">Guardar mis datos</button></div>';
     $("cn").value=CUENTA.n||"";$("ct").value=CUENTA.t||"";$("ce").value=CUENTA.e||"";$("ci").value=CUENTA.i||"";
     $("cg").onclick=function(){CUENTA={n:$("cn").value.trim(),t:$("ct").value.trim(),e:$("ce").value.trim(),i:$("ci").value.trim()};try{localStorage.setItem("mo_cuenta",JSON.stringify(CUENTA))}catch(e){}toast("Datos guardados")};
   }else if(!USER){
     P.innerHTML=h+'<p class="sub" style="text-align:left">Entra o crea tu cuenta para pedir más rápido y guardar tus datos.</p><div class="tabs"><button id="tl">Iniciar sesión</button><button id="tr">Registrarme</button></div><div class="form" id="af"></div><p class="amsg" id="amsg"></p>';
     $("tl").onclick=function(){AM="login";auth()};$("tr").onclick=function(){AM="reg";auth()};auth();
   }else{
-    P.innerHTML=h+'<p class="hello" id="hl"></p><div class="terms" style="max-width:460px" id="dt"></div>';
+    P.innerHTML=h+'<p class="hello" id="hl"></p><div class="cols"><section><h3 class="ct">Mis datos</h3><div class="terms" id="dt"></div></section><section><h3 class="ct">Mis compras</h3><div class="terms" id="compras">Cargando…</div></section></div>';
     $("hl").textContent="Hola, "+((PERFIL.n||"").split(" ")[0]||"bienvenid@");
     [["Nombres",PERFIL.n],["Teléfono",PERFIL.t],["Correo",USER.email],["Instagram",PERFIL.i]].forEach(function(r){var x=document.createElement("div");x.className="rw";var a=document.createElement("small");a.textContent=r[0];var b=document.createElement("b");b.textContent=r[1]||"—";x.appendChild(a);x.appendChild(b);$("dt").appendChild(x)});
+    FB.db.collection("pedidos").where("uid","==",USER.uid).get().then(function(qs){
+      var el=$("compras");if(!el)return;var a=[];qs.forEach(function(d){a.push(d.data())});
+      a.sort(function(x,y){return (y.fecha||0)-(x.fecha||0)});
+      el.innerHTML=a.length?a.map(function(o){return '<div class="rw"><b>'+esc(o.codigo||"Pedido")+' · S/ '+esc(o.total)+'</b><small>'+new Date(o.fecha||0).toLocaleDateString("es-PE")+' · '+esc(o.estado||"Enviado")+'</small><small>'+(o.items||[]).map(function(i){return esc(i.q)+" x "+esc(i.nombre)+(i.talla&&i.talla!=="Única"?" ("+esc(i.talla)+")":"")}).join(", ")+'</small></div>'}).join(""):"Aún no tienes compras.";
+    }).catch(function(){var el=$("compras");if(el)el.textContent="No pudimos cargar tus compras."});
   }
   $("pb").onclick=function(){location.hash="inicio"};
 }
@@ -400,14 +445,99 @@ function auth(){
     $("lgo").onclick=function(){JUSTAUTH="login";FB.auth.signInWithEmailAndPassword($("le").value.trim(),$("lp").value).catch(function(e){JUSTAUTH="";fallo(e)})};
     $("lfg").onclick=function(){var e=$("le").value.trim();if(!e){$("amsg").textContent="Escribe tu correo arriba y vuelve a tocar aquí.";return}FB.auth.sendPasswordResetEmail(e).then(function(){toast("Te enviamos un correo para cambiar tu contraseña")}).catch(fallo)};
   }else{
-    $("af").innerHTML='<input id="rn" placeholder="Nombres y apellidos" autocomplete="name"><input id="rt" type="tel" placeholder="Teléfono / WhatsApp" autocomplete="tel"><input id="re" type="email" placeholder="Correo electrónico" autocomplete="email"><input id="ri" placeholder="Instagram (@usuario)">'+pwWrap("rp","Crea una contraseña (mínimo 6 caracteres)","new-password")+'<button class="addp" id="rgo">Crear mi cuenta</button>';
+    $("af").innerHTML='<input id="rn" placeholder="Nombres y apellidos" autocomplete="name"><input id="rt" type="tel" inputmode="numeric" maxlength="15" data-num="1" placeholder="Teléfono / WhatsApp (solo números)" autocomplete="tel"><input id="re" type="email" placeholder="Correo electrónico" autocomplete="email"><input id="ri" placeholder="Instagram (@usuario)">'+pwWrap("rp","Crea una contraseña (mínimo 6 caracteres)","new-password")+'<label class="chk"><input type="checkbox" id="racepto"> Acepto los <a href="#terminos">términos</a> y la <a href="#privacidad">política de privacidad</a></label><button class="addp" id="rgo">Crear mi cuenta</button>';
     $("rgo").onclick=function(){
       var d={n:$("rn").value.trim(),t:$("rt").value.trim(),e:$("re").value.trim(),i:$("ri").value.trim()};
-      if(!d.n||!d.t){$("amsg").textContent="Escribe tus nombres y tu teléfono.";return}
+      if(!d.n||!d.t){$("amsg").textContent="Escribe tus nombres y tu teléfono.";return}if(!$("racepto").checked){$("amsg").textContent="Debes aceptar los términos y la política de privacidad.";return}
       JUSTAUTH="reg";FB.auth.createUserWithEmailAndPassword(d.e,$("rp").value).then(function(c){PERFIL=d;CUENTA=d;return FB.db.collection("usuarios").doc(c.user.uid).set(d)}).then(function(){JUSTAUTH="";saludo();toast("Cuenta creada. ¡Bienvenid@, "+d.n.split(" ")[0]+"!");location.hash="inicio"}).catch(function(e){JUSTAUTH="";fallo(e)});
     };
   }
 }
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function isAdmin(){return !!(USER&&ADMIN_UIDS.indexOf(USER.uid)>-1)}
+document.addEventListener("input",function(e){var t=e.target,m=t.getAttribute&&t.getAttribute("data-num");if(!m)return;var v=t.value.replace(m==="dec"?/[^\d.]/g:/\D/g,"");if(v!==t.value)t.value=v});
+// páginas informativas (revisa y ajusta estos textos a tu negocio)
+var INFO={
+ preguntas:{t:"Preguntas frecuentes",h:'<details><summary>¿Los productos son originales?</summary><p>Sí. Solo vendemos productos originales.</p></details><details><summary>¿Cómo hago un pedido?</summary><p>Elige tu producto y tu talla, agrégalo al carrito, escribe tu dirección de envío, acepta los términos y envía el pedido por WhatsApp o Instagram. Te confirmamos la disponibilidad.</p></details><details><summary>¿Cómo puedo pagar?</summary><p>Con Yape, Plin o transferencia bancaria. Te enviamos los datos al confirmar tu pedido.</p></details><details><summary>¿Hacen envíos?</summary><p>Sí, a todo el Perú. El costo y el tiempo de entrega los coordinamos contigo al confirmar el pedido.</p></details><details><summary>¿Puedo cambiar un producto?</summary><p>Sí, revisa las condiciones de cambios en los Términos y condiciones.</p></details><details><summary>¿Cómo sé cuál es mi talla?</summary><p>En cada producto encuentras la opción "Ver tabla de tallas", con medidas en centímetros y pulgadas. Son referenciales y pueden variar según la marca.</p></details><details><summary>¿Necesito una cuenta para comprar?</summary><p>No es obligatorio. Con una cuenta guardas tus datos y ves tu historial de compras.</p></details><details><summary>¿Cómo vendo mis productos en Mundo Oscuro?</summary><p>Entra al menú y elige "Vende en Mundo Oscuro". Ahí están las condiciones y los botones para escribirnos.</p></details>'},
+ terminos:{t:"Términos y condiciones",h:'<h3>1. Productos</h3><p>Vendemos productos nuevos y originales. El stock es limitado y confirmamos la disponibilidad al recibir tu pedido. Los precios están en soles (S/) y las fotos son referenciales.</p><h3>2. Ofertas</h3><p>Los precios de oferta son válidos hasta agotar stock y pueden cambiar sin previo aviso.</p><h3>3. Pedidos</h3><p>Tu pedido se confirma cuando te respondemos y acordamos el pago. Si un producto ya no está disponible, te avisamos y devolvemos lo que hayas pagado.</p><h3>4. Pagos</h3><p>Aceptamos Yape, Plin y transferencia bancaria.</p><h3>5. Envíos</h3><p>Enviamos a todo el Perú. El costo y el plazo se informan al confirmar el pedido. Debes darnos una dirección correcta y completa.</p><h3>6. Cambios y devoluciones</h3><p>Aceptamos cambios por talla dentro de los 7 días siguientes a la entrega, siempre que el producto esté sin uso, con sus etiquetas y su empaque. Si recibes un producto con defecto o distinto al que pediste, avísanos de inmediato con fotos para solucionarlo.</p><h3>7. Tu cuenta</h3><p>Debes dar datos verdaderos y cuidar tu contraseña. Tú eres responsable de lo que se haga con tu cuenta.</p><h3>8. Venta de productos a Mundo Oscuro</h3><p>Las condiciones están en la sección "Vende en Mundo Oscuro". Toda propuesta está sujeta a evaluación.</p><h3>9. Cambios en estos términos</h3><p>Podemos actualizar estos términos. La versión publicada en esta página es la vigente.</p><h3>10. Contacto</h3><p>Escríbenos por WhatsApp o Instagram. Última actualización: noviembre de 2026.</p>'},
+ privacidad:{t:"Política de privacidad",h:'<h3>Qué datos guardamos</h3><p>Al crear tu cuenta: nombres y apellidos, teléfono, correo electrónico e Instagram. Al hacer un pedido: la dirección de envío, los productos, las notas y el historial de tus compras.</p><h3>Para qué los usamos</h3><p>Para gestionar tus pedidos, comunicarnos contigo y mostrarte tus compras en tu cuenta.</p><h3>Dónde se guardan</h3><p>En Firebase, un servicio de Google. Tu contraseña la protege Firebase y nosotros no podemos verla.</p><h3>Con quién los compartimos</h3><p>No vendemos tus datos. Solo los usamos para atender tu pedido, por ejemplo para coordinar el envío y el pago.</p><h3>Tarjetas</h3><p>Esta página no guarda datos de tarjetas.</p><h3>Tus derechos</h3><p>Puedes pedirnos ver, corregir o eliminar tus datos escribiéndonos por WhatsApp o Instagram.</p><p>Última actualización: noviembre de 2026.</p>'}
+};
+function info(h){var I=INFO[h];$("pagina").innerHTML='<button class="back" id="pb">← Inicio</button><h2 class="t" style="text-align:left">'+I.t+'</h2><div class="terms info" style="max-width:720px">'+I.h+'</div>';$("pb").onclick=function(){location.hash="inicio"}}
+// productos guardados en Firebase
+var TODOS=[],ADM={ed:null},ESTADOS=["Enviado","Confirmado","Pagado","En camino","Entregado","Cancelado"];
+var CATE=[["polos","Polos"],["casacas","Casacas"],["pantalones","Pantalones"],["zapatos","Zapatos"],["accesorios","Accesorios"]];
+var ICONOS={polos:"👕",casacas:"🧥",pantalones:"👖",zapatos:"👟",accesorios:"👜"};
+function tallasDef(gen,cat){return mk(0,gen,cat,"","",0,0,"","",[]).tallas}
+function aProd(id,x){var o=mk(id,x.gen,x.cat,x.nombre,x.marca||"",x.normal,x.outlet,x.stock||"",x.icono||ICONOS[x.cat]||"🖤",x.agotadas||[]);if(x.tallas&&x.tallas.length)o.tallas=x.tallas;o.marca=x.marca||"";o.mini=x.mini||"";o.nf=x.nf||0;o.db=true;o.activo=x.activo!==false;o.orden=x.orden||0;return o}
+function cargarProductos(cb){
+  if(!FB){if(cb)cb();return}
+  FB.db.collection("productos").get().then(function(qs){
+    var all=[];qs.forEach(function(d){all.push(aProd(d.id,d.data()))});TODOS=all;
+    PRODUCTOS=all.length?all.filter(function(p){return p.activo}).sort(function(a,b){return b.orden-a.orden}):EJEMPLOS;
+    $("grid").innerHTML=PRODUCTOS.filter(enOferta).map(card).join("");
+    if(cb)cb();else{var y=window.scrollY;ruta();window.scrollTo(0,y)}
+  }).catch(function(){if(cb)cb()});
+}
+function cargarFotos(p){
+  if(!FB||!p.db||!p.nf||p.cargado)return;p.cargado=1;
+  FB.db.collection("fotos").doc(p.id).get().then(function(d){if(d.exists){p.imagenes=d.data().imgs||[];if(location.hash==="#producto-"+p.id)detalle(p)}}).catch(function(){});
+}
+// panel de administración
+function reducir(file,max,q){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+function admin(){
+  var P=$("pagina");
+  if(FB&&!AUTHOK){P.innerHTML='<p class="sub">Cargando…</p>';return}
+  if(!isAdmin()){location.hash="inicio";return}
+  var cats=CATE.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join("");
+  P.innerHTML='<button class="back" id="pb">← Inicio</button><h2 class="t" style="text-align:left">Panel de productos</h2><div class="cols"><section><h3 class="ct" id="ah">Nuevo producto</h3><div class="form"><select id="ag"><option value="damas">Damas</option><option value="caballeros">Caballeros</option></select><select id="ac">'+cats+'</select><input id="an" placeholder="Nombre del producto"><input id="am" placeholder="Marca"><input id="anp" data-num="dec" inputmode="decimal" placeholder="Precio normal (S/)"><input id="aop" data-num="dec" inputmode="decimal" placeholder="Precio de oferta (vacío = sin oferta)"><input id="as" placeholder="Stock, por ejemplo: Quedan 3 unidades"><input id="at" placeholder="Tallas disponibles, por ejemplo: S,M,L"><input id="aa" placeholder="Tallas agotadas, por ejemplo: M"><label class="chk"><input type="checkbox" id="av" checked> Visible en la tienda</label><small class="hint">Fotos (hasta 4). Si editas y no eliges fotos, se conservan las actuales.</small><input type="file" id="afo" accept="image/*" multiple><button class="addp" id="asv">Guardar producto</button><button class="lnk" id="acl">Cancelar edición</button><p class="amsg" id="amsg"></p></div></section><section><h3 class="ct">Mis productos</h3><div class="terms" id="alist">Cargando…</div><h3 class="ct" style="margin-top:22px">Pedidos recientes</h3><div class="terms" id="aped">Cargando…</div></section></div>';
+  $("pb").onclick=function(){location.hash="inicio"};
+  function defT(){if(!ADM.ed)$("at").value=tallasDef($("ag").value,$("ac").value).join(",")}
+  $("ag").onchange=$("ac").onchange=defT;defT();
+  $("acl").onclick=function(){ADM.ed=null;admin()};
+  $("asv").onclick=guardarProd;
+  if(ADM.ed)llenar(ADM.ed);
+  listar();pedidosAdmin();
+}
+function llenar(p){
+  $("ag").value=p.gen;$("ac").value=p.cat;$("an").value=p.nombre;$("am").value=p.marca||"";$("anp").value=p.normal;$("aop").value=enOferta(p)?p.outlet:"";$("as").value=p.stock||"";$("at").value=p.tallas.join(",");$("aa").value=(p.agotadas||[]).join(",");$("av").checked=p.activo;$("ah").textContent="Editando: "+p.nombre;
+}
+function listar(){
+  var el=$("alist");if(!el)return;
+  el.innerHTML=TODOS.length?TODOS.slice().sort(function(a,b){return b.orden-a.orden}).map(function(p){return '<div class="rw"><b>'+esc(p.nombre)+(p.activo?'':' (oculto)')+'</b><small>'+esc(p.gen)+' · '+esc(p.cat)+' · S/ '+esc(p.outlet)+(enOferta(p)?' (antes S/ '+esc(p.normal)+')':'')+'</small><div class="acts"><button class="lnk" data-act="ed" data-id="'+esc(p.id)+'">Editar</button><button class="lnk" data-act="vis" data-id="'+esc(p.id)+'">'+(p.activo?'Ocultar':'Mostrar')+'</button><button class="lnk" data-act="del" data-id="'+esc(p.id)+'">Eliminar</button></div></div>'}).join(""):"Aún no hay productos. Los que ves en la tienda ahora son de ejemplo y desaparecen cuando agregues el primero.";
+}
+function guardarProd(){
+  var g=function(i){return $(i).value.trim()},num=function(v){return parseFloat(v)||0};
+  var normal=num(g("anp")),ov=g("aop"),outlet=ov===""?normal:num(ov);
+  if(!g("an")||!normal){$("amsg").textContent="Escribe el nombre y el precio normal.";return}
+  if(outlet>normal){$("amsg").textContent="El precio de oferta no puede ser mayor al normal.";return}
+  var lista=function(v){return v.split(",").map(function(x){return x.trim()}).filter(Boolean)};
+  var cat=g("ac"),gen=g("ag");
+  var d={gen:gen,cat:cat,nombre:g("an"),marca:g("am"),normal:normal,outlet:outlet,stock:g("as"),icono:ICONOS[cat],tallas:lista(g("at")),agotadas:lista(g("aa")),activo:$("av").checked,orden:ADM.ed?ADM.ed.orden:Date.now()};
+  var id=ADM.ed?ADM.ed.id:"p"+Date.now().toString(36);
+  var files=[].slice.call($("afo").files).slice(0,4);
+  $("asv").disabled=true;$("amsg").textContent="Guardando…";
+  var pf=files.length?Promise.all(files.map(function(f){return reducir(f,900,.78)})).then(function(imgs){return reducir(files[0],500,.7).then(function(mini){return {imgs:imgs,mini:mini}})}):Promise.resolve(null);
+  pf.then(function(r){
+    if(r){if(r.imgs.join("").length>900000)throw {code:"grande"};d.mini=r.mini;d.nf=r.imgs.length}
+    else if(ADM.ed){d.mini=ADM.ed.mini;d.nf=ADM.ed.nf}
+    else{d.mini="";d.nf=0}
+    return FB.db.collection("productos").doc(id).set(d).then(function(){return r?FB.db.collection("fotos").doc(id).set({imgs:r.imgs}):null});
+  }).then(function(){ADM.ed=null;toast("Producto guardado");cargarProductos(function(){admin()})}).catch(function(e){var b=$("asv");if(b)b.disabled=false;if($("amsg"))$("amsg").textContent=e&&e.code==="grande"?"Las fotos pesan demasiado. Usa menos fotos o más pequeñas.":"No se pudo guardar. Revisa las reglas de Firestore."});
+}
+function pedidosAdmin(){
+  FB.db.collection("pedidos").orderBy("fecha","desc").limit(20).get().then(function(qs){
+    var h="";qs.forEach(function(d){var o=d.data(),c=o.cliente||{};h+='<div class="rw"><b>'+esc(o.codigo||"Pedido")+' · S/ '+esc(o.total)+'</b><small>'+esc(c.n)+' · '+esc(c.t)+' · '+new Date(o.fecha||0).toLocaleDateString("es-PE")+'</small><small>'+(o.items||[]).map(function(i){return esc(i.q)+" x "+esc(i.nombre)+(i.talla&&i.talla!=="Única"?" ("+esc(i.talla)+")":"")}).join(", ")+'</small><small>Envío: '+esc(o.dir)+'</small><select data-ped="'+esc(d.id)+'">'+ESTADOS.map(function(s){return '<option'+(s===o.estado?' selected':'')+'>'+s+'</option>'}).join("")+'</select></div>'});
+    if($("aped"))$("aped").innerHTML=h||"Todavía no hay pedidos.";
+  }).catch(function(){if($("aped"))$("aped").textContent="No se pudieron cargar los pedidos."});
+}
+document.addEventListener("change",function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-ped");if(id)FB.db.collection("pedidos").doc(id).update({estado:e.target.value}).then(function(){toast("Estado actualizado")}).catch(function(){toast("No se pudo actualizar")})});
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-act]");if(!b||!FB)return;
+  var id=b.getAttribute("data-id"),act=b.getAttribute("data-act"),p=TODOS.filter(function(x){return x.id===id})[0];if(!p)return;
+  if(act==="ed"){ADM.ed=p;admin();window.scrollTo(0,0)}
+  else if(act==="vis"){FB.db.collection("productos").doc(id).update({activo:!p.activo}).then(function(){cargarProductos(listar)}).catch(function(){toast("No se pudo actualizar")})}
+  else if(act==="del"&&confirm("¿Eliminar este producto?")){FB.db.collection("productos").doc(id).delete().then(function(){return FB.db.collection("fotos").doc(id).delete()}).then(function(){cargarProductos(listar)}).catch(function(){toast("No se pudo eliminar")})}
+});
 // buscador
 var QB=$("q"),SR=$("sres");
 function norm(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
@@ -419,7 +549,7 @@ QB.addEventListener("input",function(){
 });
 document.addEventListener("click",function(e){var t=e.target;
   if(!t.closest(".sbox"))SR.style.display="none";else if(t.closest(".sr")){SR.style.display="none";QB.value=""}
-  if(t.closest(".menu a"))cerrar();
+  if(t.closest(".menu a")||t.closest(".drawer a"))cerrar();
 });
 // menú y visor de imágenes
 $("burger").onclick=function(){document.body.classList.add("mopen")};
@@ -427,7 +557,7 @@ $("mx").onclick=cerrar;
 $("mout").onclick=function(e){e.preventDefault();cerrar();if(FB)FB.auth.signOut();toast("Sesión cerrada");location.hash="inicio"};
 $("lb").onclick=function(e){var d=e.target.getAttribute("data-d");if(d){setFoto(fotoIdx+(+d));return}if(e.target.id!=="lbi")document.body.classList.remove("lbo")};
 document.addEventListener("keydown",function(e){if(!document.body.classList.contains("lbo"))return;if(e.key==="Escape")cerrar();if(e.key==="ArrowRight")setFoto(fotoIdx+1);if(e.key==="ArrowLeft")setFoto(fotoIdx-1)});
-render();ruta();
+render();ruta();cargarProductos();
 </script>
 </body>
 </html>
