@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -85,6 +85,7 @@ body.open .drawer{transform:none}
 .it b{display:block}.it small{color:var(--muted)}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;font-size:1rem}
+.drawer input{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font:.9rem var(--sans);margin-bottom:10px}
 textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font:.9rem var(--sans);resize:none;margin-bottom:10px}
 .total{display:flex;justify-content:space-between;font-size:1.15rem;margin-bottom:12px}
 .total b{color:var(--gold);font-family:var(--serif);font-size:1.5rem}
@@ -127,6 +128,14 @@ body.lbo .lb{display:flex}
 .lb img{max-width:92vw;max-height:86vh;object-fit:contain;border-radius:8px}
 .lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;font-size:2rem;width:48px;height:48px;border-radius:50%;cursor:pointer}
 .lbx{top:16px;right:16px}.lbp{left:12px;top:50%}.lbq{right:12px;top:50%}
+
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;max-width:220px;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:700 .9rem var(--sans);cursor:pointer}
+.tabs button.on{background:var(--gold);color:#1a1108;border-color:var(--gold)}
+.amsg{color:#e58a8a;font-size:.9rem;min-height:1.2em;margin:6px 0}
+.lnk{background:none;border:0;color:var(--gold);text-decoration:underline;cursor:pointer;font:600 .85rem var(--sans);text-align:left;padding:0}
+.hello{font-family:var(--serif);font-size:1.6rem;margin:0 0 14px}
+.form input:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -157,6 +166,7 @@ body.lbo .lb{display:flex}
 <aside class="drawer">
   <div class="dh"><h3>Tu pedido</h3><button class="x" id="close">×</button></div>
   <div class="items" id="items"></div>
+  <input id="dir" placeholder="Dirección de envío (distrito y calle)" autocomplete="street-address">
   <textarea id="nota" rows="2" placeholder="Notas: color, distrito de envío…"></textarea>
   <div class="total"><span>Total</span><b id="total">S/ 0</b></div>
   <button class="send sw" id="sendWa">Enviar pedido por WhatsApp</button>
@@ -167,10 +177,14 @@ body.lbo .lb{display:flex}
 <aside class="menu" id="menu"><button class="x" id="mx">×</button><a href="#cuenta">Mi cuenta</a><a href="#damas">Damas</a><a href="#caballeros">Caballeros</a><a href="#accesorios">Accesorios</a><a href="#vende">Vende en Mundo Oscuro</a></aside>
 <div class="lb" id="lb"><button class="lbx">×</button><button class="lbp" data-d="-1">‹</button><img id="lbi" alt=""><button class="lbq" data-d="1">›</button></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 // ====== EDITA AQUÍ ======
 var WHATSAPP = "51999999999"; // tu número con 51 delante, sin + ni espacios
 var INSTAGRAM = "mundoscuro.outlet";
+var FIREBASE_CONFIG = {apiKey:"AIzaSyC9__xQH7b2Py6LDjpsIlpdM6aag-SLTeI",authDomain:"mundoscuro.firebaseapp.com",projectId:"mundoscuro",storageBucket:"mundoscuro.firebasestorage.app",messagingSenderId:"705506721810",appId:"1:705506721810:web:1c04d6b12386b61bcbd8cb"};
 // mk(id, género, categoría, nombre, marca, precio normal, precio outlet, stock, ícono, [tallas agotadas])
 // género: "caballeros" o "damas". categoría: polos, casacas, pantalones, zapatos, accesorios
 function mk(id,gen,cat,nombre,marca,normal,outlet,stock,icono,agot){
@@ -301,7 +315,7 @@ function render(){
 function pedido(){
   var l="Hola, quiero hacer este pedido:\n",tot=0;
   Object.keys(cart).forEach(function(k){var a=k.split("|"),p=find(a[0]),q=cart[k];tot+=q*p.outlet;l+="• "+q+" x "+p.nombre+" ("+p.detalle+(a[1]!=="Única"?", talla "+a[1]:"")+") - S/ "+(q*p.outlet)+"\n"});
-  l+="Total: S/ "+tot;if(CUENTA.n)l+="\nNombre: "+CUENTA.n;if(CUENTA.t)l+="\nTeléfono: "+CUENTA.t;if(CUENTA.e)l+="\nCorreo: "+CUENTA.e;if(CUENTA.i)l+="\nInstagram: "+CUENTA.i;if(CUENTA.d)l+="\nEnvío a: "+CUENTA.d;
+  l+="Total: S/ "+tot;if(CUENTA.n)l+="\nNombre: "+CUENTA.n;if(CUENTA.t)l+="\nTeléfono: "+CUENTA.t;if(CUENTA.e)l+="\nCorreo: "+CUENTA.e;if(CUENTA.i)l+="\nInstagram: "+CUENTA.i;l+="\nEnvío a: "+$("dir").value.trim();
   var nota=$("nota").value.trim();if(nota)l+="\nNotas: "+nota;
   return l;
 }
@@ -314,10 +328,10 @@ document.addEventListener("click",function(e){
 $("fab").onclick=function(){document.body.classList.add("open")};
 $("close").onclick=$("shade").onclick=cerrar;
 $("sendWa").onclick=function(){
-  if(!Object.keys(cart).length){toast("Agrega un producto primero");return}
+  if(!Object.keys(cart).length){toast("Agrega un producto primero");return}if(!$("dir").value.trim()){toast("Escribe tu dirección de envío");$("dir").focus();return}
   window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(pedido()),"_blank")};
 $("sendIg").onclick=function(){
-  if(!Object.keys(cart).length){toast("Agrega un producto primero");return}
+  if(!Object.keys(cart).length){toast("Agrega un producto primero");return}if(!$("dir").value.trim()){toast("Escribe tu dirección de envío");$("dir").focus();return}
   try{navigator.clipboard.writeText(pedido());toast("Pedido copiado: pégalo en el chat")}catch(err){toast("Escríbenos tu pedido en el chat")}
   setTimeout(function(){window.open("https://www.instagram.com/"+INSTAGRAM+"/","_blank")},900)};
 $("footIg").href="https://www.instagram.com/"+INSTAGRAM+"/";
@@ -325,16 +339,56 @@ $("footIg").href="https://www.instagram.com/"+INSTAGRAM+"/";
 var CUENTA={};try{CUENTA=JSON.parse(localStorage.getItem("mo_cuenta")||"{}")}catch(e){CUENTA={}}
 var MSG_VENDER="Hola! estoy interesad@ en vender productos a Mundo Oscuro";
 function pagina(h){
-  if(h==="cuenta"){
-    $("pagina").innerHTML='<button class="back" id="pb">← Inicio</button><h2 class="t" style="text-align:left">Mi cuenta</h2><p class="sub" style="text-align:left">Guarda tus datos en este dispositivo para pedir más rápido. No necesitas contraseña.</p><div class="form"><input id="cn" placeholder="Nombres y apellidos"><input id="ct" placeholder="Teléfono / WhatsApp"><input id="ce" type="email" placeholder="Correo electrónico"><input id="ci" placeholder="Instagram (@usuario)"><input id="cd" placeholder="Distrito y dirección de envío"><button class="addp" id="cg">Guardar mis datos</button></div>';
-    $("cn").value=CUENTA.n||"";$("ct").value=CUENTA.t||"";$("cd").value=CUENTA.d||"";$("ce").value=CUENTA.e||"";$("ci").value=CUENTA.i||"";
-    $("cg").onclick=function(){CUENTA={n:$("cn").value.trim(),t:$("ct").value.trim(),e:$("ce").value.trim(),i:$("ci").value.trim(),d:$("cd").value.trim()};try{localStorage.setItem("mo_cuenta",JSON.stringify(CUENTA))}catch(e){}toast("Datos guardados")};
-  }else{
+  if(h==="cuenta"){cuenta()}else{
     $("pagina").innerHTML='<button class="back" id="pb">← Inicio</button><h2 class="t" style="text-align:left">Vende en Mundo Oscuro</h2><p class="sub" style="text-align:left">¿Tienes productos nuevos? Podemos comprarlos para revenderlos en nuestra página.</p><div class="terms"><h3>Términos</h3><ol><li>Solo aceptamos productos <b>nuevos y originales</b>, con etiquetas o empaque.</li><li>No aceptamos réplicas, imitaciones ni productos usados.</li><li>Envíanos fotos claras, la marca, la talla y el precio al que quieres vender.</li><li>Revisamos tu propuesta y te respondemos con una oferta.</li><li>Si aceptas la oferta, coordinamos la entrega y el pago.</li><li>Mundo Oscuro define el precio de reventa y publica el producto en la página.</li></ol></div><h3 class="vt">¿Listo para vender?</h3><button class="send sw" id="vw">Escribir por WhatsApp</button><button class="send si" id="vi">Escribir por Instagram</button>';
     $("vw").onclick=function(){window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(MSG_VENDER),"_blank")};
     $("vi").onclick=function(){try{navigator.clipboard.writeText(MSG_VENDER);toast("Mensaje copiado: pégalo en el chat")}catch(err){toast("Escríbenos que quieres vender")}setTimeout(function(){window.open("https://www.instagram.com/"+INSTAGRAM+"/","_blank")},900)};
   }
   $("pb").onclick=function(){location.hash="inicio"};
+}
+// cuentas con Firebase (registro, inicio de sesión y datos guardados)
+var FB=null,USER=null,PERFIL={},AM="login";
+try{if(window.firebase){firebase.initializeApp(FIREBASE_CONFIG);FB={auth:firebase.auth(),db:firebase.firestore()}}}catch(e){FB=null}
+var ERR={"auth/email-already-in-use":"Ese correo ya tiene una cuenta. Inicia sesión.","auth/invalid-email":"El correo no es válido.","auth/missing-password":"Escribe tu contraseña.","auth/weak-password":"La contraseña debe tener al menos 6 caracteres.","auth/invalid-credential":"Correo o contraseña incorrectos.","auth/wrong-password":"Correo o contraseña incorrectos.","auth/user-not-found":"Correo o contraseña incorrectos.","auth/too-many-requests":"Demasiados intentos. Espera un momento e inténtalo de nuevo.","auth/network-request-failed":"Sin conexión. Revisa tu internet.","auth/operation-not-allowed":"El registro con correo aún no está activado en Firebase.","auth/unauthorized-domain":"Esta dirección aún no está autorizada en Firebase.","permission-denied":"No se pudieron guardar tus datos. Revisa las reglas de Firestore."};
+function fallo(e){var m=ERR[e&&e.code]||"Ocurrió un error. Inténtalo de nuevo.";if($("amsg"))$("amsg").textContent=m;else toast(m)}
+if(FB)FB.auth.onAuthStateChanged(function(u){
+  USER=u;
+  if(!u){PERFIL={};CUENTA={};if(location.hash==="#cuenta")cuenta();return}
+  FB.db.collection("usuarios").doc(u.uid).get().then(function(d){PERFIL=d.exists?d.data():{};CUENTA=PERFIL;if(location.hash==="#cuenta")cuenta()}).catch(function(){CUENTA={};if(location.hash==="#cuenta")cuenta()});
+});
+function cuenta(){
+  var P=$("pagina"),h='<button class="back" id="pb">← Inicio</button><h2 class="t" style="text-align:left">Mi cuenta</h2>';
+  if(!FB){
+    P.innerHTML=h+'<p class="sub" style="text-align:left">Guarda tus datos en este dispositivo para pedir más rápido.</p><div class="form"><input id="cn" placeholder="Nombres y apellidos"><input id="ct" placeholder="Teléfono / WhatsApp"><input id="ce" type="email" placeholder="Correo electrónico"><input id="ci" placeholder="Instagram (@usuario)"><button class="addp" id="cg">Guardar mis datos</button></div>';
+    $("cn").value=CUENTA.n||"";$("ct").value=CUENTA.t||"";$("ce").value=CUENTA.e||"";$("ci").value=CUENTA.i||"";
+    $("cg").onclick=function(){CUENTA={n:$("cn").value.trim(),t:$("ct").value.trim(),e:$("ce").value.trim(),i:$("ci").value.trim()};try{localStorage.setItem("mo_cuenta",JSON.stringify(CUENTA))}catch(e){}toast("Datos guardados")};
+  }else if(!USER){
+    P.innerHTML=h+'<p class="sub" style="text-align:left">Entra o crea tu cuenta para pedir más rápido y guardar tus datos.</p><div class="tabs"><button id="tl">Iniciar sesión</button><button id="tr">Registrarme</button></div><div class="form" id="af"></div><p class="amsg" id="amsg"></p>';
+    $("tl").onclick=function(){AM="login";auth()};$("tr").onclick=function(){AM="reg";auth()};auth();
+  }else{
+    P.innerHTML=h+'<p class="hello" id="hl"></p><div class="form"><input id="pn" placeholder="Nombres y apellidos"><input id="pt" placeholder="Teléfono / WhatsApp"><input id="pe" disabled><input id="pi" placeholder="Instagram (@usuario)"><button class="addp" id="pg">Guardar mis datos</button><button class="lnk" id="pso">Cerrar sesión</button></div><p class="amsg" id="amsg"></p>';
+    $("hl").textContent="Hola, "+((PERFIL.n||"").split(" ")[0]||"bienvenid@");
+    $("pn").value=PERFIL.n||"";$("pt").value=PERFIL.t||"";$("pe").value=USER.email||"";$("pi").value=PERFIL.i||"";
+    $("pg").onclick=function(){var d={n:$("pn").value.trim(),t:$("pt").value.trim(),e:USER.email,i:$("pi").value.trim() };
+      FB.db.collection("usuarios").doc(USER.uid).set(d,{merge:true}).then(function(){PERFIL=d;CUENTA=d;toast("Datos guardados")}).catch(fallo)};
+    $("pso").onclick=function(){FB.auth.signOut()};
+  }
+  $("pb").onclick=function(){location.hash="inicio"};
+}
+function auth(){
+  $("tl").classList.toggle("on",AM==="login");$("tr").classList.toggle("on",AM==="reg");$("amsg").textContent="";
+  if(AM==="login"){
+    $("af").innerHTML='<input id="le" type="email" placeholder="Correo electrónico" autocomplete="email"><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="addp" id="lgo">Iniciar sesión</button><button class="lnk" id="lfg">Olvidé mi contraseña</button>';
+    $("lgo").onclick=function(){FB.auth.signInWithEmailAndPassword($("le").value.trim(),$("lp").value).catch(fallo)};
+    $("lfg").onclick=function(){var e=$("le").value.trim();if(!e){$("amsg").textContent="Escribe tu correo arriba y vuelve a tocar aquí.";return}FB.auth.sendPasswordResetEmail(e).then(function(){toast("Te enviamos un correo para cambiar tu contraseña")}).catch(fallo)};
+  }else{
+    $("af").innerHTML='<input id="rn" placeholder="Nombres y apellidos" autocomplete="name"><input id="rt" type="tel" placeholder="Teléfono / WhatsApp" autocomplete="tel"><input id="re" type="email" placeholder="Correo electrónico" autocomplete="email"><input id="ri" placeholder="Instagram (@usuario)"><input id="rp" type="password" placeholder="Crea una contraseña (mínimo 6 caracteres)" autocomplete="new-password"><button class="addp" id="rgo">Crear mi cuenta</button>';
+    $("rgo").onclick=function(){
+      var d={n:$("rn").value.trim(),t:$("rt").value.trim(),e:$("re").value.trim(),i:$("ri").value.trim()};
+      if(!d.n||!d.t){$("amsg").textContent="Escribe tus nombres y tu teléfono.";return}
+      FB.auth.createUserWithEmailAndPassword(d.e,$("rp").value).then(function(c){PERFIL=d;CUENTA=d;return FB.db.collection("usuarios").doc(c.user.uid).set(d)}).then(function(){toast("Cuenta creada");if(location.hash==="#cuenta")cuenta()}).catch(fallo);
+    };
+  }
 }
 // buscador
 var QB=$("q"),SR=$("sres");
